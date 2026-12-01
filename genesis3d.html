@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Genesis3D: The Engine That Almost Disappeared | Kadaken</title>
+    <meta name="description" content="The human story of Genesis3D: Eclipse Entertainment's ambitious 3D engine, the games it powered, how it faded, and why it now runs on Linux." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/kadaken.5b85188c8c.css" />
+  </head>
+  <body class="kadaken">
+    <div class="sky"></div>
+    <div class="floor"></div>
+    <div class="veil"></div>
+
+    <header>
+      <div class="wrap">
+        <a class="name" href="/" aria-label="Kadaken"><span class="layer cold">KADAKEN</span><span class="layer hot" aria-hidden="true">KADAKEN</span><span class="seam" aria-hidden="true"></span></a>
+        <span class="tag">Genesis3D</span>
+        <nav>
+          <a class="back" href="/">&#8592; Back</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro">
+        <h1>Genesis3D: the engine that almost disappeared</h1>
+        <p>
+          In the late 1990s, making a 3D game usually meant having serious money,
+          specialist programmers, or both. A small company called Eclipse
+          Entertainment wanted to change that. Genesis3D was its attempt to put
+          a real 3D engine and game-making tools within reach of ordinary
+          developers.
+        </p>
+        <p>
+          Eclipse had made a game of its own first. Its team included people
+          from the Cinematronics team behind <em>Jack Nicklaus 4</em>, and in
+          November 1997 it shipped <em>Jack Nicklaus 5</em> for Accolade, a golf
+          simulator whose course designer let players bring in their own
+          graphics and sound. It reviewed well and sold badly. Genesis3D was
+          announced eight months later, and after that Eclipse was an engine
+          company rather than a games one.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>Free was not the same as open</h2>
+        <p>
+          This is a native Linux port of the original Genesis3D, the engine
+          Eclipse Entertainment built from 1996 and released in 1999. It is not
+          Changyou's unrelated 2013 engine of nearly the same name.
+        </p>
+        <p>
+          Genesis3D was not the first 3D engine, or the best one. Quake had
+          shipped in 1996, Unreal in 1998, and studios were licensing them
+          commercially. What Eclipse did differently was the price. Announced in
+          July 1998 and launched as version 1.0 on 15 May 1999, Genesis3D let
+          you read the source, change it, and ship a product without paying a
+          fee.
+        </p>
+        <p>
+          There were two conditions. You had to publish your own modifications
+          under the same licence, and you had to play their animated logo before
+          your game started. The licence also required you to display the
+          Genesis3D logo on your marketing materials, advertising and packaging.
+          If you wanted to keep your source code private, you bought a separate
+          commercial licence instead.
+        </p>
+        <p>
+          The licence was blunt about what it was not. In its own words,
+          Genesis3D &ldquo;is a commercial product. It is not in the public
+          domain or &lsquo;freeware&rsquo; or &lsquo;shareware&rsquo;.&rdquo;
+          Source available, with strict obligations.
+        </p>
+        <p>
+          Those obligations meant the engine built a large library of hobbyist
+          prototypes and comparatively few finished commercial games. Teams that
+          could afford to keep their source code private went elsewhere. Teams
+          that could not used the free tools to build whatever they wanted.
+        </p>
+        <p>
+          The original headers attribute the core architecture to John Pollard
+          and Charles Bloom.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>The games people remember</h2>
+        <p>
+          Genesis3D powered commercial games as well as countless experiments.
+          <em>Extreme PaintBrawl 2</em> used it for paintball combat.
+          <em>Catechumen</em> and <em>Ominous Horizons</em> turned the first-person
+          shooter into a Christian fantasy adventure. Historical catalogues also
+          connect it with <em>Dragon's Lair 3D: Return to the Lair</em>.
+        </p>
+        <p>
+          These were not all famous or well reviewed, but they were memorable.
+          They showed what happened when game technology reached people outside
+          the biggest studios: the results could be ambitious, awkward, sincere,
+          odd, or all four at once. That is a more interesting legacy than a list
+          of technical features.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>Then the future changed</h2>
+        <p>
+          In October 1999, WildTangent acquired Eclipse's technology and brought
+          the development team with it. The plan was to join
+          Genesis3D with WildTangent's Web Driver and make rich,
+          hardware-accelerated 3D experiences practical on the web. Genesis3D
+          1.1 followed that November.
+        </p>
+        <p>
+          It was a hopeful idea, but the industry moved brutally fast. Graphics
+          hardware changed, Windows changed, competing engines grew more capable,
+          and WildTangent's attention moved toward its wider web and games
+          business. Genesis3D did not die on one clearly marked day. Games still
+          shipped with it, and later copies of the source preserved more work.
+          It simply stopped being the future and slowly became something people
+          remembered.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>What is different now</h2>
+        <p>
+          The port is not a remaster. The rendering and texture algorithms are
+          the ones Eclipse wrote. What changed is everything underneath them,
+          because a 1999 32-bit Windows program does not survive contact with a
+          modern machine on its own.
+        </p>
+        <ul class="wins">
+          <li><strong>1920 x 1080 by default.</strong> The original shipped for
+            the display modes of 1999. This one opens at 1080p and uses desktop
+            fullscreen, so it takes the resolution your screen already runs at.</li>
+          <li><strong>Steady 60 or 120 frames per second.</strong> Monotonic
+            pacing with bounded catch-up, rather than running as fast as the
+            loop happens to turn.</li>
+          <li><strong>Native Linux, x86-64.</strong> SDL2, X11 or XWayland, and
+            OpenGL. No Wine, no compatibility layer.</li>
+          <li><strong>Actually 64-bit.</strong> The old code wrote
+            eight-byte pointers where the file format expected four. Model and
+            animation records are read and written at fixed widths now, so files
+            survive a round trip.</li>
+          <li><strong>Windows and MSVC dependencies removed.</strong> Win32
+            calls replaced with standard C and POSIX, hand-written MSVC assembly
+            replaced with portable C and explicit-width types.</li>
+          <li><strong>Old maps load correctly.</strong> Legacy BSP texture
+            layouts and colour-key transparency are detected by bounds-checked
+            inspection instead of the inherited guess that could eat the first
+            pixel as metadata.</li>
+          <li><strong>Export to GLB.</strong> Smooth skinning conversion means
+            actors can leave the engine and open in a modern 3D tool.</li>
+          <li><strong>Full player physics.</strong> Swept-hull collision against
+            the BSP, stairs, slopes, gravity, floor snapping, jumping, wall
+            sliding and ceiling rejection.</li>
+          <li><strong>A library, not just a program.</strong> A versioned C API
+            and a shared library, plus a headless mode so worlds, entities and
+            collision can be tested without opening a window.</li>
+          <li><strong>Checked with sanitizers.</strong> Address, undefined
+            behaviour and leak detection, clean under software rendering. That
+            is not the same as hardware verification, and the reports say so.</li>
+        </ul>
+        <p class="alt">
+          Every change required by the licence is recorded in
+          <a href="https://github.com/Kadaken/Genesis3D-Linux/blob/main/MODIFICATIONS.md" rel="noopener" target="_blank">MODIFICATIONS.md</a>,
+          with the files each one touched.
+        </p>
+        <p class="alt">
+          <strong>Where it is now.</strong> Work is ongoing and the source is
+          current as of 11 September 2026. The most recent additions are smooth
+          skinning and GLB actor conversion, correct handling of legacy BSP
+          texture layouts and colour-key transparency, and fixed-width model
+          records so files written on a 64-bit machine can be read back.
+        </p>
+        <p class="alt">
+          <strong>There is no binary to download yet.</strong> The licence
+          requires the original animated Genesis3D logo to play first at
+          startup, and that is not wired up. Until it is, the honest thing is to
+          ship source and not a build. Clone it and compile it.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>Why bring it back?</h2>
+        <p>
+          I found Genesis3D because I wanted to change an old game. I expected a
+          small side project; instead I found an engine stranded on the wrong
+          side of decades of Windows and hardware changes. The source was still
+          there, but on a modern Linux computer it was history you could read,
+          not software you could simply run.
+        </p>
+        <p>
+          With help from Claude, Gemini and Codex, I built a native Linux port and got
+          the old engine running again. I did not create Genesis3D, and the port
+          is not a new game. It is a bridge back to something that was nearly
+          lost.
+        </p>
+        <p>
+          This is a non-commercial public project, built by Kadaken with help
+          from Claude, Gemini and Codex. There are no outside contributors to the Linux
+          port yet. The source is public so curious people can study it, test
+          it, improve it and perhaps make something unexpected with it.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Kadaken/Genesis3D-Linux" rel="noopener" target="_blank">
+            Explore Genesis3D Linux
+            <span class="sub">Source Available</span>
+          </a>
+          <a class="button quiet" href="https://github.com/Kadaken/Genesis3D-Linux/discussions" rel="noopener" target="_blank">Join the community</a>
+        </div>
+      </section>
+
+      <section class="thing">
+        <h2>Sources and credit</h2>
+        <p class="alt">
+          This account is based on the
+          <a href="https://github.com/RealityFactory/Genesis3D" rel="noopener" target="_blank">preserved Genesis3D source and history</a>,
+          <a href="https://www.internetnews.com/developer/wildtangent-acquires-eclipse/" rel="noopener" target="_blank">contemporary reporting on WildTangent's 1999 acquisition</a>,
+          and the
+          <a href="https://www.mobygames.com/group/7425/3d-engine-genesis3d/" rel="noopener" target="_blank">MobyGames Genesis3D catalogue</a>.
+          The named games and their assets are not included in or licensed by
+          this port.
+        </p>
+        <!-- Required by the Genesis3D Public License for marketing materials. -->
+        <p class="alt">
+          <img src="/assets/genesis3d-poweredby.png" alt="Powered by Genesis3D. www.genesis3d.com" width="273" height="100" style="max-width:190px;height:auto;opacity:.8" />
+        </p>
+        <p class="alt">
+          Original engine code and inherited modifications remain copyright
+          their respective contributors. Linux port modifications by Kadaken,
+          2026, with assistance from Claude, Gemini and Codex. Distributed under the
+          Genesis3D Public License v1.01. No affiliation with or endorsement by
+          the original companies or game owners is claimed.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a href="mailto:support@kadaken.com">support@kadaken.com</a> &middot; <a href="https://github.com/Kadaken/community/discussions" rel="noopener" target="_blank">Discussions</a> &middot; <a href="/privacy">Privacy &amp; security</a> &middot; <a href="/terms">Terms</a> &middot; <a href="https://github.com/sponsors/Kadaken" rel="noopener" target="_blank">Support this work</a> &middot; <a href="/stats">Downloads</a> &middot; <a href="https://nakedpulse.ai" rel="noopener" target="_blank">Naked Pulse</a><br />
+        &copy; 2026 Kadaken. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>

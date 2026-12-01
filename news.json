@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "text": "Crews {{crews.version}} is available",
+      "href": "#crews"
+    },
+    {
+      "text": "Genesis3D now has a native Linux runtime. Read the port and join in",
+      "href": "/ports#genesis3d"
+    },
+    {
+      "text": "CodeOp {{codeop.major_minor}} Beta {{codeop.beta}} is open to invited testers",
+      "href": "#codeop"
+    },
+    {
+      "text": "Crews Lite is out: three AI agents on one job, free",
+      "href": "#crews-lite"
+    },
+    {
+      "text": "Wayfinder {{wayfinder.version}} is out: a file manager for Linux, free",
+      "href": "#wayfinder"
+    },
+    {
+      "text": "Edge Panels is in development",
+      "href": "#edge-panels"
+    },
+    {
+      "text": "Family Calendar is in development",
+      "href": "#family-calendar"
+    }
+  ]
+}

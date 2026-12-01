@@ -1,0 +1,772 @@
+@font-face{
+  font-family:"Bebas Neue"; font-style:normal; font-weight:400;
+  src:url("/fonts/BebasNeue.ttf") format("truetype"); font-display:swap;
+}
+
+/* Kadaken.
+
+   This lives in its own file rather than a <style> block on purpose: the
+   site's Content-Security-Policy is `style-src 'self'` with no
+   'unsafe-inline', so an inline stylesheet is dropped by the browser and the
+   page renders naked. A real file is served from 'self' and is allowed.
+
+   Not styles.css - that one is the retired Kadaken sheet and nine pages
+   under /projects still load it.
+
+   The backdrop is Crews' own _ConversationGridPainter ported to
+   CSS: the same base, the same three-stop diagonal wash, the same 96px cyan
+   grid, the same fade to black. The horizon plane underneath is the part the
+   app can't draw. */
+
+:root {
+  color-scheme: dark;
+  --bg: #070c12;
+  --panel: rgba(13, 20, 32, 0.72);
+  --line: #263747;
+  --accent: #27d7f2;
+  --green: #33ff44;
+  --text: #eaf1f7;
+  --muted: #8190a5;
+  --grid: rgba(39, 215, 242, 0.12);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
+/* The sticky header is ~70px; without this an anchor lands under it. */
+html { scroll-padding-top: 84px; }
+img, figure, video { max-width: 100%; }
+
+body.kadaken {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* ---- backdrop ---- */
+.sky, .floor, .veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -3;
+}
+
+/* Flat grid and diagonal wash, straight from the app. */
+.sky {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(20, 74, 82, 0.47),
+      rgba(7, 12, 18, 0.13) 50%,
+      rgba(32, 42, 85, 0.4)
+    ),
+    repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 96px),
+    var(--bg);
+}
+
+/* The horizon: a flat grid laid down and tipped away from the viewer so the
+   lines converge - the arcade-cabinet trick. */
+.floor {
+  top: auto;
+  height: 62vh;
+  z-index: -2;
+  perspective: 190px;
+  perspective-origin: 50% 0%;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000);
+}
+.floor::before {
+  content: "";
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 0;
+  height: 340%;
+  transform: rotateX(76deg);
+  transform-origin: 50% 0%;
+  background:
+    repeating-linear-gradient(
+      to right, rgba(39, 215, 242, 0.5) 0 2px, transparent 2px 90px
+    ),
+    repeating-linear-gradient(
+      to bottom, rgba(51, 255, 68, 0.34) 0 2px, transparent 2px 90px
+    );
+  will-change: transform;
+  animation: run 5.5s linear infinite;
+}
+
+/* Only the lines running away from you move. One cell is 90px, so the loop
+   is seamless. */
+@keyframes run {
+  from { transform: rotateX(76deg) translate3d(0, 0, 0); }
+  to   { transform: rotateX(76deg) translate3d(0, 90px, 0); }
+}
+
+/* The glow where the floor meets the sky. */
+.floor::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+  box-shadow:
+    0 0 12px 2px rgba(39, 215, 242, 0.55),
+    0 0 60px 18px rgba(39, 215, 242, 0.18);
+}
+
+/* The same top-to-bottom fade the app paints last, so text stays readable
+   over the busiest part. */
+.veil {
+  z-index: -1;
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgba(39, 215, 242, 0.1), transparent 70%),
+    linear-gradient(
+      to bottom, rgba(7, 12, 18, 0.55), rgba(7, 12, 18, 0.2) 30%,
+      rgba(7, 12, 18, 0.72)
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floor::before { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- page ---- */
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 22px; }
+
+header {
+  border-bottom: 1px solid rgba(38, 55, 71, 0.8);
+  background: rgba(7, 12, 18, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+/* The bar was eating a tenth of the screen. Cause: .wrap caps at 820px, which
+   is right for READING body text but too narrow for the brand and five nav
+   items, so the nav wrapped onto a second line and doubled the height. The bar
+   gets its own wider cap and keeps everything on one line; the article below
+   still reads at 820px. Padding trimmed to match. */
+header .wrap {
+  max-width: 1140px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+/* Separates who we are from where you can go. */
+.nav-divider {
+  width: 1px;
+  align-self: stretch;
+  min-height: 20px;
+  margin: 0 4px;
+  background: rgba(38, 55, 71, 0.9);
+}
+/* The wordmark: one diagonal through the word. Above the cut the metal has
+   cooled to grey, below it is still hot, and a bright seam runs along the cut.
+   Three stacked copies of the same word, so it stays selectable text and still
+   reads correctly to a screen reader through the aria-label. */
+.name {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.name .layer {
+  display: block;
+  font-family: "Bebas Neue", var(--mono);
+  font-size: 31px;
+  letter-spacing: 0.10em;
+}
+.name .cold { color: #7d8899; }
+.name .hot {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ffb347, #e35f05);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  clip-path: polygon(0 58%, 100% 34%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 0 16px rgba(255, 120, 10, 0.42));
+}
+.name .seam {
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: 46%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #ffe6c2, transparent);
+  transform: rotate(-3.1deg);
+  opacity: 0.85;
+}
+.tag {
+  color: var(--accent);
+  align-self: center;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+}
+header nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+header nav a:hover { color: var(--accent); }
+header nav a.cta {
+  color: var(--accent);
+  border: 1px solid rgba(39, 215, 242, 0.45);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-weight: 600;
+}
+header nav a.cta:hover {
+  background: rgba(39, 215, 242, 0.1);
+}
+
+/* On a phone the tagline is decoration and the nav is not. Drop the tagline,
+   let the links take the full width, and keep them thumb-sized. */
+@media (max-width: 700px) {
+  header .wrap { padding-top: 14px; padding-bottom: 14px; gap: 10px; }
+  .tag { display: none; }
+  header nav {
+    margin-left: 0;
+    width: 100%;
+    gap: 14px;
+    font-size: 15px;
+  }
+  header nav a { font-size: 15px; padding: 2px 0; }
+  header nav a.cta { padding: 6px 12px; margin-left: auto; }
+  .intro { padding: 46px 0 20px; }
+  .wrap { padding: 0 18px; }
+  .thing { padding: 20px; }
+}
+
+/* A phone does not need a 3D horizon repainting behind everything. */
+@media (max-width: 700px) {
+  .floor { height: 42vh; }
+  .floor::before { animation: none; }
+}
+
+.intro { padding: 86px 0 26px; }
+h1 {
+  font-size: clamp(30px, 5.4vw, 46px);
+  line-height: 1.08;
+  margin: 0 0 18px;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 40px rgba(39, 215, 242, 0.25);
+}
+.intro p { color: var(--muted); max-width: 56ch; margin: 0; font-size: 18px; }
+/* Intro sections can run to more than one paragraph. The first keeps its flush
+   top against the heading; the rest get the same gap the body copy uses. */
+.intro p + p { margin-top: 14px; }
+
+h2 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+
+/* Beta warning. Loud enough to read, quiet enough not to be the page. */
+.notice {
+  border: 1px solid rgba(255, 138, 42, 0.45);
+  border-left-width: 3px;
+  background: rgba(255, 138, 42, 0.07);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 26px 0 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.notice strong { color: #ffb066; display: block; margin-bottom: 4px; }
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.chip {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+.chip.live {
+  color: var(--green);
+  border-color: rgba(51, 255, 68, 0.4);
+  background: rgba(51, 255, 68, 0.06);
+}
+
+/* Screenshots are evidence, not the page. Three sit side by side as small
+   tiles cropped to their top-left corner - where the interesting part of a
+   UI shot always is - and stack to a single readable column on a phone. */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 0 0 22px;
+}
+.shot { margin: 0 0 20px; }
+.shots .shot { margin: 0; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  border: 1px solid rgba(38, 55, 71, 0.9);
+  background: #070c12;
+}
+.shots .shot img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: left top;
+}
+/* One-off shots (a game's key art, a whole product view) keep their shape but
+   never dominate. */
+.shot.solo img { max-width: 480px; }
+.shot figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .shots { grid-template-columns: 1fr; gap: 18px; }
+  .shots .shot img { aspect-ratio: 16 / 10; }
+  .shot.solo img { max-width: 100%; }
+}
+
+/* Numbered-feeling rule lists on the terms page. */
+.rules { margin: 0; padding-left: 20px; color: #c8d4e2; }
+.rules li { margin: 9px 0; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: rgba(39, 215, 242, 0.09);
+  border: 1px solid rgba(39, 215, 242, 0.18);
+  border-radius: 5px;
+  padding: 1px 5px;
+  word-break: break-word;
+}
+
+.alt { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+.alt a { color: var(--accent); text-decoration: none; }
+.alt a:hover { text-decoration: underline; }
+
+.support { background: rgba(13, 20, 32, 0.6); }
+
+.thing {
+  background: var(--panel);
+  border: 1px solid rgba(38, 55, 71, 0.9);
+  border-radius: 14px;
+  padding: 28px;
+  margin: 24px 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.thing > p { margin: 0 0 16px; color: #c8d4e2; }
+.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+
+.limits {
+  border-left: 2px solid var(--accent);
+  padding: 2px 0 2px 15px;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.limits strong {
+  color: var(--text);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+.limits ul { margin: 0; padding-left: 18px; }
+.limits li { margin: 3px 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+a.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #04212a;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 22px;
+  border-radius: 9px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 0 22px rgba(39, 215, 242, 0.25);
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+a.button:hover {
+  box-shadow: 0 0 34px rgba(39, 215, 242, 0.55);
+  transform: translateY(-1px);
+}
+a.button .sub {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+a.button.quiet {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+a.button.quiet:hover { border-color: var(--accent); box-shadow: none; }
+
+/* Temporarily unavailable. Same shape and place as the live button so the page
+   does not reflow, but flat, grey and inert. Written as a span rather than a
+   link so there is nothing to click and nothing for a crawler to follow. */
+span.button.off {
+  display: inline-block;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 22px;
+  border-radius: 9px;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+  cursor: default;
+  opacity: 0.55;
+}
+span.button.off .sub {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+.alt .off { color: var(--muted); opacity: 0.55; }
+
+
+/* Nav tip link. Same warm amber as the button below, but plain text weight so
+   the Download call to action stays the loudest thing in the bar. */
+nav a.coffee-link {
+  color: #f0b866;
+  opacity: 0.85;
+}
+nav a.coffee-link:hover { opacity: 1; }
+
+/* App drawer list. Denser than a product section on purpose: these are small
+   tools and this is the list most likely to keep growing. */
+.drawer {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.drawer li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px 16px;
+  background: rgba(13, 20, 32, 0.45);
+}
+.drawer .dhead {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.drawer h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+.drawer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.chip.soon { color: var(--muted); border-color: rgba(129, 144, 165, 0.4); }
+
+/* Way back from any page below the front one. The logo has always gone home,
+   but nothing said so, which is the same as it not being there. */
+nav a.back {
+  color: var(--accent);
+  border: 1px solid rgba(39, 215, 242, 0.35);
+  border-radius: 8px;
+  padding: 5px 13px;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+nav a.back:hover {
+  background: rgba(39, 215, 242, 0.1);
+  border-color: var(--accent);
+}
+
+/* The claims list. Roomy on purpose: this is the part people actually read
+   before deciding, so it must not look like a spec sheet. */
+.wins {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.wins li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.wins li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(39, 215, 242, 0.6);
+}
+.wins strong { color: var(--text); }
+
+.soon {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid rgba(39, 215, 242, 0.4);
+  border-radius: 999px;
+  padding: 4px 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+}
+
+footer {
+  border-top: 1px solid rgba(38, 55, 71, 0.8);
+  margin-top: 64px;
+  padding: 28px 0 80px;
+  color: var(--muted);
+  font-size: 14px;
+  background: rgba(7, 12, 18, 0.6);
+}
+footer a { color: var(--accent); }
+
+/* A keyboard-accessible updates rail. The repeated set creates a continuous
+   visual loop; assistive technology sees only the first set. */
+.news-strip {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-block: 1px solid rgba(39, 215, 242, 0.22);
+  background: rgba(5, 12, 19, 0.92);
+  color: var(--muted);
+  font: 13px/1.3 var(--mono);
+}
+.news-label {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 9px 18px 9px max(16px, calc((100vw - 1120px) / 2));
+  background: #09141e;
+  color: var(--green);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 10px 0 20px rgba(5, 12, 19, 0.95);
+}
+.news-window { min-width: 0; overflow: hidden; }
+.news-track {
+  display: flex;
+  width: max-content;
+  animation: news-crawl 38s linear infinite;
+}
+.news-set { display: flex; align-items: center; }
+.news-set a {
+  position: relative;
+  display: block;
+  padding: 9px 34px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.news-set a::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-50%);
+  box-shadow: 0 0 8px rgba(39, 215, 242, 0.7);
+}
+.news-set a:hover,
+.news-set a:focus-visible { color: var(--accent); text-decoration: underline; }
+.news-strip:hover .news-track,
+.news-strip:focus-within .news-track { animation-play-state: paused; }
+@keyframes news-crawl { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .news-window { overflow-x: auto; }
+  .news-track { animation: none; }
+  .news-set[aria-hidden="true"] { display: none; }
+}
+@media (max-width: 700px) {
+  .news-label { padding-left: 14px; padding-right: 14px; }
+  .news-set a { padding-inline: 24px; }
+}
+
+/* ---- 404 ---- */
+body.notfound {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--text);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(20, 74, 82, 0.47),
+      rgba(7, 12, 18, 0.13) 50%,
+      rgba(32, 42, 85, 0.4)
+    ),
+    repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 96px),
+    var(--bg);
+  font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+}
+.notfound .code {
+  font-family: var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.24em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.notfound h1 { font-size: 30px; margin: 12px 0 18px; letter-spacing: -0.02em; }
+.notfound a {
+  color: var(--green);
+  text-decoration: none;
+  font-family: var(--mono);
+  text-shadow: 0 0 14px rgba(51, 255, 68, 0.35);
+}
+.notfound a:hover { text-decoration: underline; }
+
+/* Click to enlarge, with no JavaScript - the site sends script-src 'none' and
+   that stays. Each thumbnail is a link to a fixed-position panel that is
+   display:none until the URL points at it (:target). Closing links back to the
+   thumbnail's own id, so the page does not jump to the top. */
+.shot a.zoom {
+  display: block;
+  cursor: zoom-in;
+  border-radius: 9px;
+  outline-offset: 3px;
+}
+.shot a.zoom img { transition: filter 0.18s ease, transform 0.18s ease; }
+.shot a.zoom:hover img { filter: brightness(1.08); }
+.shot a.zoom:focus-visible { outline: 2px solid var(--accent); }
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: 4vmin;
+  background: rgba(4, 8, 12, 0.92);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.lightbox:target { display: grid; place-items: center; }
+
+/* The backdrop is one big close button sitting behind the picture. */
+.lightbox .sheet {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-out;
+}
+.lightbox img {
+  position: relative;
+  max-width: min(1600px, 96vw);
+  max-height: 92vh;
+  width: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(38, 55, 71, 0.9);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+.lightbox .shut {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 2;
+  font: 600 15px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(7, 12, 18, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.lightbox .shut:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 700px) {
+  .lightbox { padding: 2vmin; }
+  .lightbox .shut { top: 10px; right: 10px; padding: 9px 12px; font-size: 13px; }
+}
+
+/* The download tally. */
+.tally { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tally td { padding: 9px 0; border-bottom: 1px solid rgba(38, 55, 71, 0.7); }
+.tally tr:last-child td { border-bottom: 0; }
+.tally td:last-child {
+  text-align: right;
+  font-family: var(--mono);
+  color: var(--accent);
+}

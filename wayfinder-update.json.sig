@@ -1,0 +1,3 @@
+kadaken-update-sig-v1
+key: 3431bb8676c9a022
+sig: gnoYtPXO2+loozVUJDALm99HW9UTqgnl9yANvgb0zuIDNBZkitmWAu7d2dAsJR9ggQdoRr5zLhxr3KfcTtTjAg==

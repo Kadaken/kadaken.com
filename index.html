@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kadaken</title>
+    <meta
+      name="description"
+      content="Kadaken builds desktop tools and games. Premium quality, premium work."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/kadaken.5b85188c8c.css" />
+  </head>
+  <body class="kadaken">
+    <div class="sky"></div>
+    <div class="floor"></div>
+    <div class="veil"></div>
+
+    <header>
+      <div class="wrap">
+        <a class="name" href="/" aria-label="Kadaken"><span class="layer cold">KADAKEN</span><span class="layer hot" aria-hidden="true">KADAKEN</span><span class="seam" aria-hidden="true"></span></a>
+        <span class="tag">Premium quality, premium work</span>
+        <nav>
+          <a href="#crews">Apps</a>
+          <a href="/ports">Ports</a>
+          <a href="/games">Games</a>
+          <a href="/drawer">App drawer</a>
+          <a href="#how">Talk to me</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <!-- One tip jar for the whole shop, not one per product. It funds
+               everything here, so it must not read as belonging to any single
+               download. -->
+          <a class="coffee-link" href="https://github.com/sponsors/Kadaken"
+             rel="noopener" target="_blank"
+             title="Support Kadaken's work">&#9749; Coffee</a>
+        </nav>
+      </div>
+    </header>
+
+    <aside class="news-strip" aria-label="Latest Kadaken updates">
+      <strong class="news-label">Latest</strong>
+      <div class="news-window">
+        <div class="news-track">
+          <div class="news-set">
+            <a href="#wayfinder" data-news="4">Wayfinder beta is out: a file manager for Linux, free</a>
+            <a href="#crews" data-news="0">Crews 4.20.0 is available</a>
+            <a href="/ports#genesis3d" data-news="1">Genesis3D now has a native Linux runtime. Read the port and join in</a>
+            <a href="#codeop" data-news="2">CodeOp 4.0 Beta 40 is open to invited testers</a>
+            <a href="#crews-lite" data-news="3">Crews Lite is out: three AI agents on one job, free</a>
+            <a href="#edge-panels" data-news="5">Edge Panels is in development</a>
+            <a href="#family-calendar" data-news="6">Family Calendar is in development</a>
+          </div>
+          <div class="news-set" aria-hidden="true">
+            <a href="#wayfinder" data-news="4" tabindex="-1">Wayfinder beta is out: a file manager for Linux, free</a>
+            <a href="#crews" data-news="0" tabindex="-1">Crews 4.20.0 is available</a>
+            <a href="/ports#genesis3d" data-news="1" tabindex="-1">Genesis3D now has a native Linux runtime. Read the port and join in</a>
+            <a href="#codeop" data-news="2" tabindex="-1">CodeOp 4.0 Beta 40 is open to invited testers</a>
+            <a href="#crews-lite" data-news="3" tabindex="-1">Crews Lite is out: three AI agents on one job, free</a>
+            <a href="#edge-panels" data-news="5" tabindex="-1">Edge Panels is in development</a>
+            <a href="#family-calendar" data-news="6" tabindex="-1">Family Calendar is in development</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="wrap">
+      <section class="intro">
+        <h1>Desktop tools, made properly.</h1>
+        <p>
+          Built one piece at a time, and tested on the machine it runs on.
+        </p>
+      </section>
+
+      <aside class="notice">
+        <strong>Kadaken's own apps are in beta.</strong>
+        They are free to use while they are, and they will change: features,
+        layout and behaviour can all move between releases, and a build can be
+        pulled or replaced at any time. Treat them as software that is still
+        being made, because they are. Every one is open source and comes with
+        no warranty; Kadaken is not affiliated with Anthropic, OpenAI, Google or
+        any other company whose tools they work with.
+        <a href="/terms">Licences and disclaimers</a>.
+        <a href="/ports">Ports</a> are a separate matter, built by other people
+        and carrying their own licences.
+      </aside>
+
+      <section class="thing" id="crews">
+        <div class="head">
+          <h2>Crews</h2>
+          <span class="chip live">Beta &middot; Linux</span>
+        </div>
+        <p>
+          <strong>Open it and get to work.</strong> Crews is a
+          desktop app for AI coding agents. It handles the setup, the juggling
+          and the plumbing. You say what you want done.
+        </p>
+        <p>
+          Compatible with command-line AI assistants. Pick yours at setup and
+          sign in with your own account. You watch the work happen instead of
+          waiting for an answer, and you see what a turn costs while it runs.
+          Your projects and settings stay on your computer. What you type in a
+          chat is sent to the assistant you picked.
+        </p>
+
+        <p class="meta">
+          Shows tokens, cost and tool calls for each turn, when the assistant
+          reports them.
+        </p>
+
+        <!-- The claims below are all measured, not marketing. Every number here
+             came off a real build and can be re-checked. Keep it that way: the
+             honest "what it does not do yet" list further down is only worth
+             anything if the boasts above it are true. -->
+        <ul class="wins">
+          <li><strong>Keeps its train of thought.</strong> Hand a full chat to a fresh one, context and all.</li>
+          <li><strong>Watch it work.</strong> Files open and scroll to the line being changed.</li>
+          <li><strong>Answers type out live.</strong> Not dumped at the end.</li>
+          <li><strong>Built to be read.</strong> Seven fonts. Chat and code zoom separately.</li>
+          <li><strong>Light.</strong> Under 3% of one core sitting idle.</li>
+          <li><strong>Yours alone.</strong> Your machine, your accounts, your disk.</li>
+          <li><strong>Compatible with command-line AI assistants.</strong> Pick yours at setup and sign in with your own account.</li>
+          <li><strong>See the cost.</strong> Tokens, cost and tool calls for each turn, when the assistant reports them.</li>
+        </ul>
+
+        <div class="shots">
+          <figure class="shot">
+            <a class="zoom" href="#view-crews-art" id="thumb-crews-art" aria-label="Enlarge this picture"><img src="/assets/screenshot-crews-art.jpg" alt="Crews with a project open: file tree on the left, concept art in the viewer, the agent's chat on the right." loading="lazy" /></a>
+            <figcaption>Art, code and docs in the viewer the agent works in.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="zoom" href="#view-crews-code" id="thumb-crews-code" aria-label="Enlarge this picture"><img src="/assets/screenshot-crews-code.jpg" alt="Crews showing a Python file open in the code viewer." loading="lazy" /></a>
+            <figcaption>Every file it touches opens where you can read it.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="zoom" href="#view-crews-clients" id="thumb-crews-clients" aria-label="Enlarge this picture"><img src="/assets/screenshot-crews-clients.jpg" alt="The Connections screen listing installed AI coding clients and their models." loading="lazy" /></a>
+            <figcaption>Finds the clients you already have.</figcaption>
+          </figure>
+        </div>
+
+        <div class="limits">
+          <strong>What it does not do yet</strong>
+          <ul>
+            <li>Linux x86-64 only. No Windows, macOS or ARM build.</li>
+            <li>Still in beta. The agents it starts can run commands and change or delete files with your permissions. Keep your projects in Git and keep backups.</li>
+            <li>Open source, Apache-2.0. No warranty.</li>
+            <li>Tools other than the four built in need their command entering by hand, in Options, Agents, Custom clients.</li>
+            <li>A Windows version is built but has never been run on Windows, so nothing about it is proven.</li>
+          </ul>
+        </div>
+
+        <!-- Straight at the file, hosted here. Nobody should have to land on a
+             releases page and work out which of four things to click. -->
+        <div class="actions" id="download">
+          <span class="button off" aria-disabled="true">
+            Download for Linux
+            <!-- CREWS-VERSION --><span class="sub" data-fill="crews">Installer · 15 MB · v4.20.0</span>
+          </span>
+          <a class="button quiet" href="https://github.com/Kadaken/community/discussions" rel="noopener" target="_blank">Tell me how it went</a>
+          <a class="button quiet" href="mailto:support@kadaken.com?subject=Crews">Report a problem</a>
+        </div>
+        <p class="alt">
+          Open it and it installs. Ubuntu, Debian, Mint, Pop!_OS.
+        </p>
+        <p class="alt">
+          Something else?
+          <span class="off">portable file</span> ·
+          <span class="off">.tar.gz</span> ·
+          <span class="off">checksums</span>
+        </p>
+        <p class="alt">
+          The portable file installs nothing, but your browser saves it without
+          permission to run. Right-click it → Properties → allow it to run as a
+          program, then open it. The installer above needs none of that.
+        </p>
+      </section>
+
+      <!-- Crews Lite is the crew harness on its own: the same three-agent
+           arrangement Crews runs, in plain Python, with no desktop app. It is
+           free and the download is not gated, because the point of it is that
+           people can read every line before they run it. -->
+      <section class="thing" id="crews-lite">
+        <div class="head">
+          <h2>Crews Lite</h2>
+          <span class="chip live">Free &middot; Linux</span>
+        </div>
+        <p>
+          <strong>Three AI agents on one job, in one window.</strong> Crews Lite
+          is the crew part of Crews on its own, in plain Python. No desktop app,
+          no account, no server. It opens three Claude Code chats side by side
+          and lets them work the job between them.
+        </p>
+        <p>
+          A <strong>Coordinator</strong> plans the work and talks to you. An
+          <strong>Architect</strong> reads the code and writes one job at a
+          time. A <strong>Builder</strong> does the job and reports back. The
+          two workers hand off to each other by writing a file; a small relay
+          sees the file and types one line into the other chat. Nothing long is
+          ever typed into a pane, because a long message is re-read on every
+          later turn, and that is where the money goes.
+        </p>
+
+        <ul class="wins">
+          <li><strong>You are not the messenger.</strong> The agents hand work to each other while you watch.</li>
+          <li><strong>Built to be cheap.</strong> Work lives in files; what crosses between agents is one line.</li>
+          <li><strong>It survives a full chat.</strong> When one runs out of room it writes a handoff, and the next one picks the job up.</li>
+          <li><strong>Readable.</strong> Seven small scripts and seven Markdown rule pages. No build step.</li>
+          <li><strong>Yours to change.</strong> The rules the agents follow are plain Markdown. Edit them and the next message obeys.</li>
+          <li><strong>Nothing phones home.</strong> No telemetry, no account, no server of mine anywhere in it.</li>
+          <li><strong>You test what it built.</strong> The crew writes a numbered checklist; <code>checkrun</code> shows it one step at a time and you click <em>Worked</em>, <em>Broken</em> or <em>Skipped</em>. Your answers go straight back to the crew.</li>
+        </ul>
+
+        <div class="limits">
+          <strong>What it does not do yet</strong>
+          <ul>
+            <li>Linux with KDE's Konsole. The panes are Konsole profiles and the relay types into them over D-Bus.</li>
+            <li>You bring your own agents. It runs <code>claude</code>, and optionally <code>codex</code>, signed in with your own accounts.</li>
+            <li>Three agents talking is three agents billed. Watch your own usage for the first few rounds.</li>
+            <li>The agents can run commands and change or delete files with your permissions. Use it on a project kept in Git.</li>
+            <li>Open source, MIT. No warranty.</li>
+            <li>No installer and no updates. Download it again for a newer one.</li>
+            <li>The <code>checkrun</code> test window needs PyQt6. Everything else is plain Python.</li>
+          </ul>
+        </div>
+
+        <div class="actions" id="crews-lite-download">
+          <a class="button" href="/get/crews-lite">
+            Download for Linux
+            <span class="sub">Archive &middot; 92 KB &middot; free</span>
+          </a>
+          <a class="button quiet" href="https://github.com/Kadaken/community/discussions" rel="noopener" target="_blank">Tell me how it went</a>
+          <a class="button quiet" href="mailto:support@kadaken.com?subject=Crews%20Lite">Report a problem</a>
+        </div>
+        <p class="alt">
+          Unpack it and run <code>./install.sh</code>. It copies the scripts to
+          <code>~/bin</code> and the rule pages to <code>~/agent-docs</code>,
+          needs no root, and writes nothing outside your home folder. Then:
+          <code>pqpw new myapp "My App"</code> and <code>crews</code>.
+        </p>
+        <p class="alt">
+          Checksums are in
+          <a href="/download/SHA256SUMS">SHA256SUMS</a>.
+        </p>
+      </section>
+
+      <section class="thing" id="codeop">
+        <div class="head">
+          <h2>CodeOp</h2>
+          <span class="chip">Beta</span>
+        </div>
+        <p>
+          A private room for playtesting with friends. Chat, share builds, jump
+          on a call, share a screen, and break each other's games before anyone
+          else does.
+        </p>
+        <figure class="shot solo">
+          <a class="zoom" href="#view-codeop" id="thumb-codeop" aria-label="Enlarge this picture"><img src="/assets/screenshot-codeop.jpg" alt="CodeOp: a friends list on the left and a chat thread with shared build files on the right." loading="lazy" /></a>
+        </figure>
+
+        <div class="limits">
+          <strong>What it does not do yet</strong>
+          <ul>
+            <li>Brand-new Windows build. Use headphones on calls for now.</li>
+            <li>Screen sharing works on Linux. It is not switched on for Windows in this build yet.</li>
+            <li>The screen sharing fix has not yet been proven between two machines.</li>
+            <li>Quiet microphones: still finding the cause rather than papering over it.</li>
+            <li>Not code-signed, so Windows warns about it.</li>
+            <li>No Mac version.</li>
+          </ul>
+        </div>
+
+        <div class="actions" id="codeop-download">
+          <span class="button off" aria-disabled="true">
+            Download for Windows
+            <!-- CODEOP-VERSION --><span class="sub" data-fill="codeop-windows">Zip · 27 MB · v4.0.0-beta+40</span>
+          </span>
+          <span class="button off" aria-disabled="true">
+            Download for Linux
+            <!-- CODEOP-VERSION-LINUX --><span class="sub" data-fill="codeop-linux">Portable · 22 MB · v4.0.0-beta+40</span>
+          </span>
+          <a class="button quiet" href="https://github.com/Kadaken/community/discussions" rel="noopener" target="_blank">Tell me how it went</a>
+          <a class="button quiet" href="mailto:support@kadaken.com?subject=CodeOp">Report a problem</a>
+        </div>
+        <p class="alt">
+          Windows: right-click the downloaded zip and choose "Extract All",
+          open the extracted folder, then double-click "Install CodeOp.cmd".
+          You get CodeOp in the Start Menu and on the Desktop. Linux: open it
+          and it installs (Ubuntu, Debian, Mint, Pop!_OS).
+        </p>
+        <p class="alt">
+          CodeOp is invite-only right now. To get it, email
+          <a href="mailto:support@kadaken.com?subject=CodeOp%20invite">support@kadaken.com</a>.
+          Existing testers keep getting updates inside the app.
+        </p>
+        <p class="alt">
+          <strong>If Windows blocks it:</strong> CodeOp is not code-signed yet,
+          so Windows treats it as an unknown app.
+        </p>
+        <ul class="alt">
+          <li>
+            <em>"Windows protected your PC"</em> - click <strong>More info</strong>,
+            then <strong>Run anyway</strong>.
+          </li>
+          <li>
+            <em>"Smart App Control blocked a file that may be unsafe"</em>, or a
+            <em>Bad Image</em> error naming a .dll - that is Smart App Control,
+            and it only runs apps signed by an authority it recognises. Marking
+            the file as trusted does not help. The only ways past it are to turn
+            Smart App Control off in Windows Security (App &amp; browser control),
+            which Windows will not let you undo without resetting the PC, or to
+            wait for a signed build. Signing is being sorted out.
+          </li>
+        </ul>
+        <p class="alt">
+          Something else?
+          <span class="off">portable file</span> ·
+          <span class="off">checksums</span>
+        </p>
+      </section>
+
+
+      <!-- Everything Kadaken makes lands here. Each one says plainly what state
+           it is in: nothing gets a download button until there is something to
+           download. -->
+      <section class="thing" id="wayfinder">
+        <div class="head">
+          <h2>Wayfinder</h2>
+          <span class="chip">Beta</span>
+        </div>
+        <p>
+          A file manager for Linux that shows you the file, not just its name.
+          The preview sits docked beside the list, so you can see what something
+          is before you open it.
+        </p>
+              <p class="meta">
+          Nowhere near finished, and open about it. If you want to shape a file
+          manager while it is still small enough to change, now is the moment.
+        </p>
+        <div class="limits">
+          <strong>What it does not do yet</strong>
+          <ul>
+            <li>Linux only. No Windows or Mac version.</li>
+            <li>Rebuilt from scratch to be properly native, and still catching up with the older version it replaced.</li>
+            <li>Dragging files has only been tested in code, never with a real mouse.</li>
+            <li>Batch rename, Open with and Properties still open as separate windows and can land in the wrong place.</li>
+            <li>Using it as the file picker in other apps is on hold until Linux gives it a way in.</li>
+          </ul>
+        </div>
+        <div class="limits">
+          <strong>Read this before you download it</strong>
+          <ul>
+            <li>It moves, copies, renames and deletes real files on your machine. That is the job, and it is beta.</li>
+            <li>Most of what it does can be undone with Ctrl+Z, and Delete puts things in your desktop's Trash. Inside a Trash folder, Delete asks once and then erases for good.</li>
+            <li>Shift+Delete asks once, then erases for good. Nothing brings that back.</li>
+            <li>Empty Trash asks once, then erases everything in the Trash for good. If you set the Trash to clear items older than a set time (it starts at Never), they are erased for good when that time passes.</li>
+            <li>Choosing Overwrite when a file or folder with the same name is already there replaces it. A replaced file is gone, and anything that was only in a replaced folder is gone.</li>
+            <li>Have a backup of anything you cannot replace before you point it at it.</li>
+            <li>It installs for your user only, under ~/.local. It becomes the app that opens folders and the Open and Save box other programs use; <code>--no-portal</code> leaves the Open and Save box out, and uninstall puts your earlier choices back. It asks for your password only if you choose to install the extra codecs.</li>
+          </ul>
+        </div>
+
+        <div class="actions" id="wayfinder-download">
+          <a class="button" href="/get/wayfinder">
+            Download for Linux
+            <!-- WAYFINDER-VERSION --><span class="sub" data-fill="wayfinder">Archive &middot; 3 MB &middot; v0.9.40 &middot; free</span>
+          </a>
+        </div>
+        <p class="alt">
+          I built it on Fedora 44. It needs GTK 4.22 and libadwaita 1.9.
+          Unpack it and run <code>./packaging/install.sh</code>, no root needed.
+        </p>
+</section>
+
+         <!-- Two doors off the front page. Apps are what people come for; games
+           and the small tools each get their own room so neither pushes the
+           other down as the lists grow. -->
+      <section class="thing" id="edge-panels">
+        <div class="head">
+          <h2>Edge Panels</h2>
+          <span class="chip">In development</span>
+        </div>
+        <p>An Android sidebar for quick access to your apps.</p>
+      </section>
+
+      <section class="thing" id="family-calendar">
+        <div class="head">
+          <h2>Family Calendar</h2>
+          <span class="chip">In development</span>
+        </div>
+        <p>A shared calendar for your family's plans and schedules.</p>
+      </section>
+
+      <!-- Said out loud rather than buried. People running this software should
+           know how it is made, and being asked is worse than saying it first. -->
+      <section class="thing" id="how">
+        <div class="head">
+          <h2>How this gets built, and where to find me</h2>
+        </div>
+        <p>
+          Kadaken is one person working with AI assistants, including Claude,
+          Codex and Gemini. That is stated plainly because it is how the work
+          actually happens, and because you should know what you are running.
+          Every release is built, tested and shipped by a human who is
+          accountable for it, and every claim on this site came off a real build
+          rather than a press release.
+        </p>
+        <p>
+          There is one place to talk about any of it, including the apps whose
+          source is not public. You do not need a bug to post. If something
+          worked, that is genuinely useful to know, because otherwise the only
+          signal that reaches me is a download counter.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Kadaken/community/discussions" rel="noopener" target="_blank">Kadaken Discussions</a>
+          <a class="button quiet" href="mailto:support@kadaken.com">Email me</a>
+        </div>
+      </section>
+
+      <section class="thing" id="more">
+        <div class="head">
+          <h2>The rest of it</h2>
+        </div>
+        <p>
+          Games have their own page, and the small one-off tools have theirs.
+        </p>
+        <div class="actions">
+          <a class="button quiet" href="/ports">Ports</a>
+          <a class="button quiet" href="/games">Games</a>
+          <a class="button quiet" href="/drawer">App drawer</a>
+        </div>
+      </section>
+
+</main>
+
+    <footer>
+      <div class="wrap">
+        <a href="mailto:support@kadaken.com">support@kadaken.com</a> · <a href="https://github.com/Kadaken/community/discussions" rel="noopener" target="_blank">Discussions</a> &middot; <a href="/privacy">Privacy &amp; security</a> · <a href="/terms">Terms</a> · <a href="https://github.com/sponsors/Kadaken" rel="noopener" target="_blank">Support this work</a> · <a href="/stats">Downloads</a> &middot; <a href="https://nakedpulse.ai" rel="noopener" target="_blank">Naked Pulse</a><br />
+        © 2026 Kadaken. All rights reserved.
+      </div>
+    </footer>
+    <div class="lightbox" id="view-crews-art" role="dialog" aria-label="Crews with a project open: file tree on the left, concept art in the viewer, the agent's chat on the right.">
+      <a class="sheet" href="#thumb-crews-art" aria-label="Close"></a>
+      <a class="shut" href="#thumb-crews-art">Close</a>
+      <img src="/assets/screenshot-crews-art.jpg" alt="Crews with a project open: file tree on the left, concept art in the viewer, the agent's chat on the right." loading="lazy" />
+    </div>
+    <div class="lightbox" id="view-crews-code" role="dialog" aria-label="Crews showing a Python file open in the code viewer.">
+      <a class="sheet" href="#thumb-crews-code" aria-label="Close"></a>
+      <a class="shut" href="#thumb-crews-code">Close</a>
+      <img src="/assets/screenshot-crews-code.jpg" alt="Crews showing a Python file open in the code viewer." loading="lazy" />
+    </div>
+    <div class="lightbox" id="view-crews-clients" role="dialog" aria-label="The Connections screen listing installed AI coding clients and their models.">
+      <a class="sheet" href="#thumb-crews-clients" aria-label="Close"></a>
+      <a class="shut" href="#thumb-crews-clients">Close</a>
+      <img src="/assets/screenshot-crews-clients.jpg" alt="The Connections screen listing installed AI coding clients and their models." loading="lazy" />
+    </div>
+    <div class="lightbox" id="view-codeop" role="dialog" aria-label="CodeOp: a friends list on the left and a chat thread with shared build files on the right.">
+      <a class="sheet" href="#thumb-codeop" aria-label="Close"></a>
+      <a class="shut" href="#thumb-codeop">Close</a>
+      <img src="/assets/screenshot-codeop.jpg" alt="CodeOp: a friends list on the left and a chat thread with shared build files on the right." loading="lazy" />
+    </div>
+    <script src="/fill-versions.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy and security | Kadaken</title>
+    <meta name="description" content="What Crews stores, what can leave your machine, and how it is secured." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/kadaken.5b85188c8c.css" />
+  </head>
+  <body class="kadaken">
+    <div class="sky"></div>
+    <div class="floor"></div>
+    <div class="veil"></div>
+
+    <header>
+      <div class="wrap">
+        <a class="name" href="/" aria-label="Kadaken"><span class="layer cold">KADAKEN</span><span class="layer hot" aria-hidden="true">KADAKEN</span><span class="seam" aria-hidden="true"></span></a>
+        <span class="tag">Privacy &amp; security</span>
+        <nav>
+          <a class="back" href="/">&#8592; Back</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro">
+        <h1>Privacy and security</h1>
+        <p>
+          For Crews and this website. Last updated 25 November 2026.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>The short version</h2>
+        <p>
+          There is no Kadaken account, no advertising, no cloud sync and no
+          built-in telemetry. Nothing about your work is sent to Kadaken.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>This website</h2>
+        <p>
+          The site sets no cookies and runs no tracking scripts or ads. When you
+          use a download button, the site counts it. It saves the date and time,
+          which file, your country, and whether the request came from a browser,
+          a script or a crawler. It also saves whether your network belongs to a
+          home provider, a hosting company or a VPN.
+        </p>
+        <p>
+          To tell new visitors from repeat ones, it keeps a one-way fingerprint
+          of your IP address, made with a random secret that stays on the
+          server. Your IP address is not saved. The fingerprint is deleted 400
+          days after your last download.
+        </p>
+        <p class="meta">
+          Totals by day and by country are public on the
+          <a href="/stats">download counter</a>. Cloudflare hosts the site and
+          handles every request under its own privacy policy.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>What is stored, and where</h2>
+        <p>
+          Chats, attachments, settings, registered project paths, any keys you
+          choose to save, and artifacts all stay on your machine under
+          <code>~/.config/agent-workbench-native/</code>. A registered project
+          may also hold a gitignored <code>.agent-workbench/</code> folder.
+        </p>
+        <p class="meta">
+          These files are not encrypted by the app. Use full-disk encryption if
+          you need it.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>What can leave your machine</h2>
+        <p>
+          Crews runs AI coding tools you have already
+          installed. Anything you send through a cloud-backed tool goes to that
+          provider, under your own account and their terms - not through
+          Kadaken.
+        </p>
+        <p class="meta">
+          Custom clients, model tools, MCP servers and connectors can each make
+          their own network requests. Local models run locally, but tools you
+          enable inside them may not.
+        </p>
+        <p class="meta">
+          The app checks <code>kadaken.com</code> for a newer version. That
+          request carries no identifying information about you.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>Deleting your data</h2>
+        <p>
+          Deleting a chat removes the session data and artifacts the app owns.
+          History kept by a provider is controlled separately, with them. To
+          erase everything: close the app and its bridge, delete
+          <code>~/.config/agent-workbench-native/</code>, and remove any
+          <code>.agent-workbench/</code> folders from your projects.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>Security model</h2>
+        <p>
+          Crews is a launcher and a workspace. It is not a
+          sandbox around every AI tool - a tool can act within the permissions
+          your operating system and that tool already grant it.
+        </p>
+        <div class="limits">
+          <strong>What is locked down</strong>
+          <ul>
+            <li>The local bridge listens on loopback only, and control routes need a random per-user token.</li>
+            <li>App state is written with user-only permissions. Requests from foreign web origins are rejected.</li>
+            <li>Protected credential paths are denied.</li>
+            <li>Silent global client updates and unsigned in-place updates are off.</li>
+          </ul>
+        </div>
+        <div class="limits">
+          <strong>What is on you</strong>
+          <ul>
+            <li>Custom clients and MCP servers are executable code. Install only what you trust.</li>
+            <li>Never put a secret in a command string.</li>
+            <li>Raw diagnostic output, logs, diffs and screenshots can contain source code, paths, prompts and secrets. Check before you share them.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="thing">
+        <h2>Beta limits</h2>
+        <p>
+          Keep your projects in version control and backed up. Avoid two things
+          writing the same uncommitted file at once. Verify downloads against
+          the release's <a href="/download/SHA256SUMS">SHA256SUMS</a> - a
+          checksum catches a corrupted download, but it is not publisher code
+          signing.
+        </p>
+      </section>
+
+      <section class="thing">
+        <h2>Reporting a security problem</h2>
+        <p>
+          Report it privately, by email, to
+          <a href="mailto:support@kadaken.com?subject=Security">support@kadaken.com</a>
+          - not in a public forum. Never include real credentials, private
+          source code, or anyone else's data in a report.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a href="/">Back to Kadaken</a> · <a href="https://github.com/Kadaken/community/discussions" rel="noopener" target="_blank">Discussions</a> &middot; <a href="/terms">Terms</a> &middot; <a href="https://nakedpulse.ai" rel="noopener" target="_blank">Naked Pulse</a><br />
+        © 2026 Kadaken. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>

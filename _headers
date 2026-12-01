@@ -1,0 +1,69 @@
+# The stylesheet was cached for four hours while the HTML was not, so a phone
+# could hold new markup and an old stylesheet at the same time — which is
+# exactly how the screenshots ended up 1600px wide and hanging off the right
+# on 2026-08-07. Match the HTML: always revalidate. Cheap; the file is 8 KB.
+# The hashed stylesheet is safe to cache hard and forever: its name changes
+# whenever its contents do, so a cached copy can never be the wrong one.
+/kadaken.*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# The unhashed copy is only a fallback, so it must stay fresh.
+/kadaken.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Unhashed, and it is what keeps every version label on the site correct, so a
+# stale copy is worse than a re-request. Revalidate every time.
+/fill-versions.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The download filenames are stable across releases, so the same URL has new
+# bytes behind it after every publish. Without this the edge keeps serving the
+# previous build under the current name — verified happening on 4.7.3. Short
+# TTL plus revalidate means the edge checks the ETag instead of guessing.
+/download/*
+  Cache-Control: public, max-age=60, must-revalidate
+
+# The update file must not be served stale — apps ask for it at most hourly.
+# Two paths, one file: copies installed before the rename still ask for the old
+# name, and both point at the same renamed downloads, so no installed app is
+# stranded by this rename (2026-09-24). Their rules are at the END of this file
+# (L8, 29 Nov 2026): listed twice, the later block's header was lost (tested live).
+
+
+# Both of these sweep KV with kv.list() and then read every key they find. On
+# 13 September 2026 Cloudflare warned the account had hit 90% of its daily KV
+# operation limit. Nothing on either page changes minute to minute, so five
+# minutes of edge cache turns a burst of requests into one set of KV reads.
+/downloads
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/stats
+  Cache-Control: public, max-age=300
+
+/*
+  ! Access-Control-Allow-Origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# L8 (29 Nov 2026): Pages sends Access-Control-Allow-Origin: * on every file,
+# letting any site read any page. The /* rule above drops it; it only works as
+# the last rule (earlier, Pages adds its default back). Only the app update
+# files keep it, so they stay readable from anywhere. These rules must stay
+# AFTER /*, or the drop removes them too.
+/crews-update.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/awbn-update.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/wayfinder-update.json
+  Access-Control-Allow-Origin: *

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App drawer | Kadaken</title>
+    <meta name="description" content="Small tools from Kadaken: a clicker, a meter, a viewer. Each one built to solve a single thing properly." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/kadaken.5b85188c8c.css" />
+  </head>
+    <body class="kadaken">
+    <div class="sky"></div>
+    <div class="floor"></div>
+    <div class="veil"></div>
+
+    <header>
+      <div class="wrap">
+        <a class="name" href="/" aria-label="Kadaken"><span class="layer cold">KADAKEN</span><span class="layer hot" aria-hidden="true">KADAKEN</span><span class="seam" aria-hidden="true"></span></a>
+        <span class="tag">App drawer</span>
+        <nav>
+          <a class="back" href="/">&#8592; Back</a>
+        </nav>
+      </div>
+    </header>
+
+      <main class="wrap">
+        <section class="intro">
+          <h1>App drawer</h1>
+          <p>
+            Small tools, each built to solve one thing properly. They are not
+            products; they are the things that were missing while building the
+            products.
+          </p>
+        </section>
+
+        <section class="thing">
+          <ul class="drawer">
+          <li>
+            <div class="dhead"><h3>Subagent Viewer</h3><span class="chip">Alpha</span></div>
+            <p>Watch an AI assistant's helpers work in real time: what they are reading,
+              what they are running, what they are spending. Read-only, so it can never
+              get in their way.</p>
+            <div class="actions">
+              <a class="button" href="/get/subagent-viewer">
+                Download for Linux
+                <span class="sub" data-fill="subagent-viewer">Archive &middot; 435 KB</span>
+              </a>
+              <a class="button quiet" href="mailto:support@kadaken.com?subject=Subagent%20Viewer">Report a problem</a>
+            </div>
+            <p class="alt">Unpack it and run <code>./install.sh</code>. Python and Tk only,
+              both already on Fedora, so there is nothing else to fetch.</p>
+            <p class="alt">Open source, MIT. No warranty. Not affiliated with Anthropic.
+              <a href="/terms">Terms</a>.</p>
+          </li>
+          <li>
+            <div class="dhead"><h3>Auto Clicker</h3><span class="chip">Alpha</span></div>
+            <p>A clicker for Fedora with nothing to install alongside it. Clicks where your
+              pointer is, or around up to ten spots you mark. Hold right to start, tap
+              right to stop.</p>
+            <div class="actions">
+              <a class="button" href="/get/auto-clicker">
+                Download for Linux
+                <span class="sub" data-fill="auto-clicker">Archive &middot; 114 KB</span>
+              </a>
+              <a class="button quiet" href="mailto:support@kadaken.com?subject=Auto%20Clicker">Report a problem</a>
+            </div>
+            <p class="alt">Unpack it and run <code>./install.sh</code>. On Wayland it also
+              runs <code>./setup-wayland.sh</code> once, which asks for your password
+              because moving the pointer needs a system permission.</p>
+            <p class="alt">It clicks your real mouse, fast; a click in the wrong window
+              can send or delete something. Open source, MIT. No warranty.
+              <a href="/terms">Terms</a>.</p>
+          </li>
+          <li>
+            <div class="dhead"><h3>AdCap Meter</h3><span class="chip">Alpha</span></div>
+            <p>A floating bar for AdVenture Capitalist showing what you actually earn per
+              second, minute, hour and day. Reads the game's own numbers, so it costs
+              nothing to leave running.</p>
+          </li>
+        </ul>
+        </section>
+      </main>
+
+    <footer>
+      <div class="wrap">
+        <a href="/">Back to Kadaken</a> · <a href="https://github.com/Kadaken/community/discussions" rel="noopener" target="_blank">Discussions</a> &middot; <a href="/terms">Terms</a> &middot; <a href="https://nakedpulse.ai" rel="noopener" target="_blank">Naked Pulse</a><br />
+        © 2026 Kadaken. All rights reserved.
+      </div>
+    </footer>
+    <script src="/fill-versions.js" defer></script>
+  </body>
+</html>

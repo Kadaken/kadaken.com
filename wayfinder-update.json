@@ -1,0 +1,8 @@
+{
+  "version": "0.9.42",
+  "date": "2026-11-28",
+  "url": "https://kadaken.com/get/wayfinder",
+  "sha256": "aa813bcf078f9a079c2a4e0e04467c0ae34cae631bdabd7a93d59baf119c91eb",
+  "size": 3841818,
+  "notes": "Release-audit fixes: the file dialog never hands a program a file you did not pick, renames and move Undo that worked are reported as done, Restore and Empty Trash work in a drive's own Trash, and the installer refuses a machine that lacks GTK 4."
+}
